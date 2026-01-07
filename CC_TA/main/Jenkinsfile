@@ -4,7 +4,9 @@ pipeline {
     stages {
         stage('Build') {
             steps {
-                sh 'make -f CC_TA/main/Makefile'
+                dir('CC_TA/main') {
+                    sh 'make'
+                }
             }
         }
     }
